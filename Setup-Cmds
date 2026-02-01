@@ -50,3 +50,19 @@ spec:
       image: nginx
       ports:
         - containerport: 80
+
+Sample file to create service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: server-1
+spec:
+  type: LoadBalancer
+  selector:
+    app: swiggy
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30002
+
